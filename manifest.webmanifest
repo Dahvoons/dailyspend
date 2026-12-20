@@ -3,8 +3,8 @@
   "short_name": "DailySpend",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0d1311",
-  "theme_color": "#101714",
+  "background_color": "#081426",
+  "theme_color": "#081426",
   "icons": [
     {
       "src": "icon-192.png",

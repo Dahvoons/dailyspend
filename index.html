@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101714">
+<meta name="theme-color" content="#081426">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DailySpend">
@@ -11,25 +11,52 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>DailySpend</title>
 <style>
-:root{color-scheme:dark;--bg:#0d1311;--panel:#17211d;--panel2:#202c26;--text:#f4f7f5;--muted:#a2b0a8;--green:#39c786;--line:#2b3931;--red:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#14221b 0,#0d1311 240px);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+:root{color-scheme:dark;--bg:#081426;--bg2:#0D1B30;--panel:#10233F;--panel2:#0D1B30;--text:#F5F8FF;--muted:#9BAEC8;--blue:#328BFF;--electric:#1677FF;--light:#70B7FF;--cyan:#42D9F5;--line:#1D3555;--red:#ff8a8a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:radial-gradient(120% 340px at 50% -60px,rgba(50,139,255,.22),rgba(8,20,38,0) 70%),var(--bg);background-color:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
 main{width:min(100%,560px);margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
-header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px}h1{font-size:27px;letter-spacing:-.8px;margin:0;font-weight:800}.tag{font-size:11px;color:#b9f4d6;background:#173c2b;padding:7px 10px;border-radius:20px}
+header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}h1{font-size:27px;letter-spacing:-.8px;margin:0;font-weight:800}.tag{font-size:11px;color:var(--light);background:rgba(50,139,255,.14);border:1px solid rgba(112,183,255,.22);padding:7px 10px;border-radius:20px;letter-spacing:.4px}
 .date{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
-.hero{background:linear-gradient(135deg,#1d392b,#17251e);border:1px solid #315440;border-radius:22px;padding:21px;margin-bottom:14px}.label{font-size:13px;color:#b7c8be}.amount{font-size:38px;font-weight:800;letter-spacing:-1.4px;margin-top:6px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}.stat .value{font-size:21px;font-weight:750;margin-top:7px}
-h2{font-size:17px;margin:22px 0 12px}.entry{display:flex;gap:10px}.entry input{min-width:0;flex:1;background:var(--panel2);border:1px solid #3a4b41;color:var(--text);border-radius:14px;padding:16px;font-size:19px;outline:none}.entry input:focus{border-color:var(--green)}button{border:0;border-radius:14px;background:var(--green);color:#082116;font-weight:800;font-size:15px;padding:0 18px;min-height:52px}button:active{transform:scale(.98)}.hint{color:var(--muted);font-size:12px;margin:8px 2px 0}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-size:12px;min-height:38px;padding:0 12px}
-.day{margin-top:16px}.dayhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px}.dayhead strong{font-size:14px}.daytotal{font-size:13px;color:var(--green);font-weight:700}
-.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:7px}.item small{display:block;color:var(--muted);margin-top:4px}.right{display:flex;align-items:center;gap:10px}.money{font-weight:750;white-space:nowrap}.iconbtn{background:transparent;color:var(--muted);border:1px solid var(--line);min-height:34px;width:34px;padding:0;font-size:16px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1B3F78 0%,#13305A 45%,#10233F 100%);border:1px solid #2A5390;border-radius:22px;padding:21px;margin-bottom:14px;box-shadow:0 14px 34px -18px rgba(22,119,255,.55)}.hero::after{content:"";position:absolute;right:-60px;top:-70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(66,217,245,.22),rgba(66,217,245,0) 70%);pointer-events:none}.label{font-size:13px;color:var(--muted)}.hero .label{color:#B9CCE8}.amount{font-size:38px;font-weight:800;letter-spacing:-1.4px;margin-top:6px;font-variant-numeric:tabular-nums}.herosub{font-size:12px;color:#B9CCE8;margin-top:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}.stat .value{font-size:21px;font-weight:750;margin-top:7px;font-variant-numeric:tabular-nums}.stat .value.cyan{color:var(--cyan)}.stat small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.35}
+h2{font-size:17px;margin:22px 0 12px}.entry{display:flex;gap:10px}.entry input{min-width:0;flex:1;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:16px;font-size:19px;outline:none;transition:border-color .2s,box-shadow .2s}.entry input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(50,139,255,.18)}button{border:0;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--electric));color:#fff;font-weight:800;font-size:15px;padding:0 18px;min-height:52px;box-shadow:0 8px 20px -10px rgba(22,119,255,.8);transition:transform .12s}button:active{transform:scale(.97)}.hint{color:var(--muted);font-size:12px;margin:8px 2px 0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.secondary{background:var(--panel);color:var(--text);border:1px solid var(--line);font-size:12px;min-height:38px;padding:0 12px;box-shadow:none}
+.day{margin-top:16px}.dayhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px}.dayhead strong{font-size:14px}.daytotal{font-size:13px;color:var(--cyan);font-weight:700}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:7px}.item small{display:block;color:var(--muted);margin-top:4px}.right{display:flex;align-items:center;gap:10px}.money{font-weight:750;white-space:nowrap}.iconbtn{background:transparent;color:var(--muted);border:1px solid var(--line);min-height:34px;width:34px;padding:0;font-size:16px;box-shadow:none}
 .empty{text-align:center;color:var(--muted);padding:26px 12px;background:var(--panel);border:1px dashed var(--line);border-radius:16px;font-size:14px}
-footer{color:#718078;font-size:11px;text-align:center;margin:25px 0 5px;line-height:1.5}
-#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#e8fff1;color:#10271a;padding:11px 16px;border-radius:30px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}#toast.show{opacity:1}
+footer{color:#6F84A3;font-size:11px;text-align:center;margin:25px 0 5px;line-height:1.5}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#EAF3FF;color:#0A1C38;padding:11px 16px;border-radius:30px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 10px 30px -10px rgba(50,139,255,.6)}#toast.show{opacity:1}
+/* Navigering */
+.tabs{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:5;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(13,27,48,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:4px;margin:0 0 18px}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--electric));box-shadow:0 6px 18px -8px rgba(22,119,255,.9);transition:transform .32s cubic-bezier(.3,.7,.2,1)}
+.tab{position:relative;z-index:1;background:transparent;box-shadow:none;color:var(--muted);min-height:40px;font-size:14px;font-weight:700;border-radius:12px;transition:color .25s}.tab[aria-selected="true"]{color:#fff}
+.view[hidden]{display:none}.view.enter{animation:enter .34s cubic-bezier(.3,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Period */
+.pnav{display:flex;align-items:center;gap:10px;margin-bottom:14px}.navbtn{width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;background:var(--panel);color:var(--light);border:1px solid var(--line);box-shadow:none;flex:none}.navbtn:disabled{opacity:.3}
+.ptitle{position:relative;flex:1;text-align:center;display:block;padding:4px 0}.pmain{display:block;font-size:19px;font-weight:800;letter-spacing:-.3px}.psub{display:block;font-size:12px;color:var(--muted);margin-top:3px}.psub b{color:var(--light);font-weight:600}
+.picker{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;-webkit-appearance:none;appearance:none;background:transparent;color:transparent}
+.up{color:var(--red)!important}.down{color:var(--cyan)!important}
+.note{font-size:12px;color:var(--muted);margin:-8px 2px 16px;line-height:1.45}
+.cardhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.cardhead strong{font-size:14px}.legend{font-size:11px;color:var(--muted)}.legend i{display:inline-block;width:14px;border-top:2px dashed rgba(66,217,245,.7);vertical-align:middle;margin-right:5px}
+.chart{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}.chart .hit{cursor:pointer}
+.chart.anim .bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .55s cubic-bezier(.3,.7,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.caption{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}.caption b{color:var(--cyan);font-variant-numeric:tabular-nums}
+.ptotal{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:4px;font-size:14px}.ptotal b{color:var(--cyan);font-size:16px}
+h2 .cnt{font-size:12px;font-weight:600;color:var(--muted);margin-left:6px}
+@media (prefers-reduced-motion:reduce){.view.enter,.chart.anim .bar{animation:none}.tabs .ind{transition:none}}
 </style>
 </head>
 <body>
 <main>
 <header><h1>DailySpend</h1><span class="tag">DIN EKONOMI</span></header>
+<nav class="tabs" role="tablist" aria-label="Vyer">
+ <span class="ind" id="tabInd"></span>
+ <button class="tab" role="tab" data-view="today" aria-selected="true">Idag</button>
+ <button class="tab" role="tab" data-view="week" aria-selected="false">Vecka</button>
+ <button class="tab" role="tab" data-view="month" aria-selected="false">Månad</button>
+</nav>
+<div class="view" id="view-today">
 <div class="date" id="todayLabel"></div>
 <section class="hero"><div class="label">Totalt spenderat denna månad</div><div class="amount" id="monthTotal">0 kr</div></section>
 <section class="stats">
@@ -49,6 +76,9 @@ footer{color:#718078;font-size:11px;text-align:center;margin:25px 0 5px;line-hei
 </div>
 <h2>Utgiftshistorik</h2>
 <div id="history"></div>
+</div>
+<div class="view" id="view-week" hidden></div>
+<div class="view" id="view-month" hidden></div>
 <footer>Uppgifterna sparas lokalt i den här webbläsaren på din enhet. Exportera en backup regelbundet, särskilt innan du byter eller återställer telefon.</footer>
 </main>
 <div id="toast"></div>
@@ -64,27 +94,160 @@ const labelDate=k=>new Intl.DateTimeFormat('sv-SE',{weekday:'long',day:'numeric'
 const save=()=>localStorage.setItem(KEY,JSON.stringify(expenses));
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
 function startOfWeek(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x}
-function render(){
- const now=new Date(),today=dateKey(now),month=today.slice(0,7),weekStart=dateKey(startOfWeek(now));
- $('todayLabel').textContent=new Intl.DateTimeFormat('sv-SE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
- const sum=a=>a.reduce((s,e)=>s+Number(e.amount),0);
- $('monthTotal').textContent=money(sum(expenses.filter(e=>e.date.startsWith(month))));
- $('todayTotal').textContent=money(sum(expenses.filter(e=>e.date===today)));
- $('weekTotal').textContent=money(sum(expenses.filter(e=>e.date>=weekStart&&e.date<=today)));
- const groups={};expenses.forEach(e=>(groups[e.date]??=[]).push(e));
+const sum=a=>a.reduce((s,e)=>s+Number(e.amount),0);
+function groupsHTML(entries){
+ const groups={};entries.forEach(e=>(groups[e.date]??=[]).push(e));
  const keys=Object.keys(groups).sort((a,b)=>b.localeCompare(a));
- if(!keys.length){$('history').innerHTML='<div class="empty">Inga utgifter ännu.<br>Lägg till din första utgift ovan.</div>';return}
- $('history').innerHTML=keys.map(k=>{
+ return keys.map(k=>{
   const list=groups[k].sort((a,b)=>b.createdAt-a.createdAt);
   return `<section class="day"><div class="dayhead"><strong>${labelDate(k)}</strong><span class="daytotal">${money(sum(list))}</span></div>${list.map(e=>`<div class="item"><div><span>Utgift</span><small>${new Intl.DateTimeFormat('sv-SE',{hour:'2-digit',minute:'2-digit'}).format(new Date(e.createdAt))}</small></div><div class="right"><span class="money">${money(Number(e.amount))}</span><button class="iconbtn" aria-label="Redigera utgift" data-edit="${e.id}">✎</button><button class="iconbtn" aria-label="Ta bort utgift" data-delete="${e.id}">×</button></div></div>`).join('')}</section>`;
  }).join('');
 }
+function renderToday(){
+ const now=new Date(),today=dateKey(now),month=today.slice(0,7),weekStart=dateKey(startOfWeek(now));
+ $('todayLabel').textContent=new Intl.DateTimeFormat('sv-SE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
+ $('monthTotal').textContent=money(sum(expenses.filter(e=>e.date.startsWith(month))));
+ $('todayTotal').textContent=money(sum(expenses.filter(e=>e.date===today)));
+ $('weekTotal').textContent=money(sum(expenses.filter(e=>e.date>=weekStart&&e.date<=today)));
+ if(!expenses.length){$('history').innerHTML='<div class="empty">Inga utgifter ännu.<br>Lägg till din första utgift ovan.</div>';return}
+ $('history').innerHTML=groupsHTML(expenses);
+}
+
+/* ---------- Vecka och månad ---------- */
+const MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+const WD=['Mån','Tis','Ons','Tor','Fre','Lör','Sön'];
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const num0=n=>new Intl.NumberFormat('sv-SE',{maximumFractionDigits:0}).format(Math.round(n));
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)}
+function fmtRange(a,b){
+ if(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear())return a.getDate()===b.getDate()?`${a.getDate()} ${MON[a.getMonth()]}`:`${a.getDate()}–${b.getDate()} ${MON[a.getMonth()]}`;
+ return `${a.getDate()} ${MON[a.getMonth()]} – ${b.getDate()} ${MON[b.getMonth()]}`;
+}
+const currentStart=kind=>{const n=new Date();return kind==='week'?startOfWeek(n):new Date(n.getFullYear(),n.getMonth(),1)};
+const shift=(kind,d,n)=>kind==='week'?addDays(d,7*n):new Date(d.getFullYear(),d.getMonth()+n,1);
+const sel={week:currentStart('week'),month:currentStart('month')};
+const follow={week:true,month:true};   // följer innevarande period (även över midnatt)
+const picked={week:null,month:null};   // vald stapel i diagrammet
+const anim={week:true,month:true};
+let view='today';
+
+function keysFor(kind,start){
+ const len=kind==='week'?7:new Date(start.getFullYear(),start.getMonth()+1,0).getDate();
+ return Array.from({length:len},(_,i)=>dateKey(addDays(start,i)));
+}
+function compute(kind){
+ const today=dateKey(new Date()),sums={},counts={};
+ expenses.forEach(e=>{sums[e.date]=(sums[e.date]||0)+Number(e.amount);counts[e.date]=(counts[e.date]||0)+1});
+ const start=sel[kind],keys=keysFor(kind,start),prevStart=shift(kind,start,-1),prevKeys=keysFor(kind,prevStart);
+ const daily=keys.map(k=>sums[k]||0),dcount=keys.map(k=>counts[k]||0);
+ const ti=keys.indexOf(today),ongoing=ti>=0;
+ const elapsed=ongoing?ti+1:(today<keys[0]?0:keys.length);
+ const total=daily.reduce((a,b)=>a+b,0);
+ const entries=expenses.filter(e=>e.date>=keys[0]&&e.date<=keys[keys.length-1]);
+ let maxI=-1;daily.forEach((v,i)=>{if(v>0&&(maxI<0||v>daily[maxI]))maxI=i});
+ // Pågående period jämförs bara mot lika många dagar i föregående period
+ const curN=ongoing?elapsed:keys.length,prevN=ongoing?Math.min(elapsed,prevKeys.length):prevKeys.length;
+ const curCmp=daily.slice(0,curN).reduce((a,b)=>a+b,0);
+ const prevCmp=prevKeys.slice(0,prevN).reduce((a,k)=>a+(sums[k]||0),0);
+ return {kind,today,start,keys,prevKeys,daily,dcount,ti,ongoing,elapsed,total,entries,count:entries.length,avg:elapsed?total/elapsed:0,maxI,curN,prevN,curCmp,prevCmp};
+}
+function changeInfo(c){
+ const word=c.kind==='week'?'förra veckan':'förra månaden';
+ if(!c.curCmp&&!c.prevCmp)return {big:'–',small:'Inga utgifter att jämföra',cls:''};
+ const diff=c.curCmp-c.prevCmp,sign=diff>0?'+':diff<0?'−':'±',kr=sign+money(Math.abs(diff));
+ if(!c.prevCmp)return {big:kr,small:`${cap(word)}: 0 kr`,cls:'up'};
+ const p=Math.abs(diff)/c.prevCmp*100;
+ return {big:`${sign}${new Intl.NumberFormat('sv-SE',{maximumFractionDigits:p<10?1:0}).format(p)} %`,small:`${kr} mot ${word}`,cls:diff>0?'up':diff<0?'down':''};
+}
+function chartSVG(c,si){
+ const n=c.daily.length,W=340,H=176,top=24,bot=24,ch=H-top-bot,slot=W/n,wk=c.kind==='week';
+ const bw=Math.min(wk?30:9,slot*(wk?.58:.66)),max=Math.max(...c.daily,1),rx=Math.min(wk?7:3,bw/2);
+ let s=`<svg class="chart${anim[c.kind]?' anim':''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Utgifter per dag"><defs>`+
+ `<linearGradient id="gb-${c.kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#70B7FF" stop-opacity=".9"/><stop offset="1" stop-color="#1677FF" stop-opacity=".55"/></linearGradient>`+
+ `<linearGradient id="gs-${c.kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#42D9F5"/><stop offset="1" stop-color="#1677FF"/></linearGradient></defs>`;
+ for(let g=1;g<=3;g++){const y=top+ch-ch*g/3;s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#1D3555" stroke-opacity=".45" stroke-width=".6"/>`}
+ s+=`<line x1="0" x2="${W}" y1="${top+ch}" y2="${top+ch}" stroke="#1D3555" stroke-width="1"/>`;
+ c.daily.forEach((v,i)=>{
+  const x=slot*i+(slot-bw)/2,cx=slot*i+slot/2,future=c.keys[i]>c.today,isSel=i===si,h=v>0?Math.max(3,v/max*ch):0;
+  if(h)s+=`<rect class="bar" x="${x.toFixed(2)}" y="${(top+ch-h).toFixed(2)}" width="${bw.toFixed(2)}" height="${h.toFixed(2)}" rx="${rx}" fill="url(#${isSel?'gs':'gb'}-${c.kind})" style="animation-delay:${i*(wk?40:14)}ms${isSel?';filter:drop-shadow(0 0 6px rgba(66,217,245,.55))':''}"/>`;
+  else s+=`<rect x="${x.toFixed(2)}" y="${top+ch-2}" width="${bw.toFixed(2)}" height="2" rx="1" fill="${isSel?'#42D9F5':'#1D3555'}" opacity="${future?.45:1}"/>`;
+  if(wk&&v>0)s+=`<text x="${cx}" y="${top+ch-h-6}" text-anchor="middle" font-size="10" font-weight="${isSel?700:500}" fill="${isSel?'#42D9F5':'#9BAEC8'}">${num0(v)}</text>`;
+  const d=i+1,lab=wk?WD[i]:((d===1||d%5===0)&&!(d===30&&n===31)?String(d):(d===n?String(d):''));
+  if(lab)s+=`<text x="${cx}" y="${H-6}" text-anchor="middle" font-size="${wk?11:9.5}" font-weight="${i===c.ti||isSel?700:500}" fill="${isSel?'#42D9F5':i===c.ti?'#F5F8FF':'#9BAEC8'}">${lab}</text>`;
+ });
+ if(c.avg>0){const y=top+ch-Math.min(c.avg/max,1)*ch;s+=`<line x1="0" x2="${W}" y1="${y.toFixed(2)}" y2="${y.toFixed(2)}" stroke="#42D9F5" stroke-opacity=".7" stroke-width="1" stroke-dasharray="4 4"/>`}
+ c.daily.forEach((v,i)=>{s+=`<rect class="hit" data-bar="${c.kind}" data-i="${i}" x="${slot*i}" y="0" width="${slot}" height="${H}" fill="transparent"/>`});
+ return s+'</svg>';
+}
+function renderPeriod(kind){
+ if(follow[kind])sel[kind]=currentStart(kind);
+ const c=compute(kind),wk=kind==='week',start=c.start,end=addDays(start,c.keys.length-1);
+ const isCur=c.ongoing,nextDisabled=shift(kind,start,1)>new Date();
+ const main=wk?`Vecka ${isoWeek(start)}`:cap(new Intl.DateTimeFormat('sv-SE',{month:'long',year:'numeric'}).format(start));
+ const sub=wk?`${fmtRange(start,end)} ${end.getFullYear()}`:`${c.keys.length} dagar`;
+ const pickVal=wk?dateKey(start):c.keys[0].slice(0,7),pickMax=wk?c.today:c.today.slice(0,7);
+ let si=picked[kind];if(si==null||si>=c.keys.length)si=c.ongoing?c.ti:(c.maxI>=0?c.maxI:0);
+ const ch=changeInfo(c),word=wk?'veckan':'månaden';
+ const maxTxt=c.maxI>=0?money(c.daily[c.maxI]):'–',maxDay=c.maxI>=0?cap(new Intl.DateTimeFormat('sv-SE',{weekday:'long',day:'numeric',month:'short'}).format(parseKey(c.keys[c.maxI]))):'Inga utgifter';
+ let note='';
+ if(c.ongoing&&c.curN<c.keys.length){
+  const a=fmtRange(start,addDays(start,c.curN-1)),pa=parseKey(c.prevKeys[0]),b=fmtRange(pa,addDays(pa,c.prevN-1));
+  note=wk?`Pågående vecka: ${c.curN===1?'måndag':'mån–'+WD[c.curN-1].toLowerCase()} jämförs med samma dagar förra veckan.`:`Pågående månad: ${a} jämförs med ${b}.`;
+ }
+ const sd=parseKey(c.keys[si]);
+ const caption=`${cap(new Intl.DateTimeFormat('sv-SE',{weekday:'long',day:'numeric',month:'long'}).format(sd))}: <b>${money(c.daily[si])}</b>${c.dcount[si]?` · ${c.dcount[si]} ${c.dcount[si]===1?'utgift':'utgifter'}`:''}`;
+ $('view-'+kind).innerHTML=`
+ <div class="pnav">
+  <button class="navbtn" type="button" data-nav="${kind}" data-dir="-1" aria-label="Föregående ${wk?'vecka':'månad'}">‹</button>
+  <div class="ptitle"><span class="pmain">${main}</span><span class="psub">${sub}${isCur?' · <b>nu</b>':''} ▾</span>
+   <input class="picker" type="${wk?'date':'month'}" data-pick="${kind}" value="${pickVal}" max="${pickMax}" aria-label="Välj ${wk?'vecka':'månad'}"></div>
+  <button class="navbtn" type="button" data-nav="${kind}" data-dir="1" aria-label="Nästa ${wk?'vecka':'månad'}"${nextDisabled?' disabled':''}>›</button>
+ </div>
+ <section class="hero"><div class="label">Totalt spenderat ${isCur?'denna '+(wk?'vecka':'månad'):(wk?'under veckan':'under månaden')}</div><div class="amount">${money(c.total)}</div><div class="herosub">${isCur?`Dag ${c.elapsed} av ${c.keys.length}`:'Avslutad period'}</div></section>
+ <section class="stats">
+  <div class="stat"><div class="label">Snitt per dag</div><div class="value cyan">${money(c.avg)}</div><small>${c.elapsed?`Över ${c.elapsed} ${c.elapsed===1?'dag':'dagar'}`:'–'}</small></div>
+  <div class="stat"><div class="label">Antal utgifter</div><div class="value">${c.count}</div><small>Registrerade ${wk?'i veckan':'i månaden'}</small></div>
+  <div class="stat"><div class="label">Dyraste dagen</div><div class="value">${maxTxt}</div><small>${maxDay}</small></div>
+  <div class="stat"><div class="label">Mot ${wk?'förra veckan':'förra månaden'}</div><div class="value ${ch.cls}">${ch.big}</div><small>${ch.small}</small></div>
+ </section>
+ ${note?`<div class="note">${note}</div>`:''}
+ <section class="card"><div class="cardhead"><strong>Dag för dag</strong><span class="legend"><i></i>snitt per dag</span></div>${chartSVG(c,si)}<div class="caption">${caption}</div></section>
+ <h2>Registreringar<span class="cnt">${c.count} st</span></h2>
+ <div class="ptotal"><span>Summa för ${word}</span><b>${money(c.total)}</b></div>
+ ${c.count?groupsHTML(c.entries):`<div class="empty" style="margin-top:12px">Inga utgifter ${wk?'den här veckan':'den här månaden'}.</div>`}`;
+ anim[kind]=false;
+}
+function render(){renderToday();renderPeriod('week');renderPeriod('month')}
+function setView(v){
+ if(v===view)return;view=v;const order=['today','week','month'];
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.view===v)));
+ $('tabInd').style.transform=`translateX(${order.indexOf(v)*100}%)`;
+ order.forEach(k=>{const el=$('view-'+k);el.hidden=k!==v;el.classList.remove('enter')});
+ if(v!=='today'){anim[v]=true;renderPeriod(v)}
+ const el=$('view-'+v);void el.offsetWidth;el.classList.add('enter');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function goPeriod(kind,start){
+ const cur=currentStart(kind);if(start>cur)start=cur;
+ sel[kind]=start;follow[kind]=+start===+cur;picked[kind]=null;anim[kind]=true;renderPeriod(kind);
+}
+document.querySelector('.tabs').addEventListener('click',ev=>{const t=ev.target.closest('[data-view]');if(t)setView(t.dataset.view)});
+document.querySelector('main').addEventListener('change',ev=>{
+ const p=ev.target.closest('[data-pick]');if(!p||!p.value)return;const kind=p.dataset.pick;
+ if(kind==='week')goPeriod('week',startOfWeek(parseKey(p.value)));
+ else{const [y,m]=p.value.split('-').map(Number);goPeriod('month',new Date(y,m-1,1))}
+});
+
 $('expenseForm').addEventListener('submit',ev=>{
  ev.preventDefault();const amount=Number($('amount').value.replace(',','.'));
  if(!Number.isFinite(amount)||amount<=0){toast('Ange en summa över 0 kr');return}
  const now=new Date();expenses.push({id:crypto.randomUUID?crypto.randomUUID():String(now.getTime())+Math.random(),amount:Math.round(amount*100)/100,date:dateKey(now),createdAt:now.getTime()});save();$('amount').value='';render();toast('Utgiften har sparats');
 });
-$('history').addEventListener('click',ev=>{
+document.querySelector('main').addEventListener('click',ev=>{
+ const nav=ev.target.closest('[data-nav]');if(nav&&!nav.disabled){const k=nav.dataset.nav;goPeriod(k,shift(k,sel[k],Number(nav.dataset.dir)));return}
+ const bar=ev.target.closest('[data-bar]');if(bar){picked[bar.dataset.bar]=Number(bar.dataset.i);renderPeriod(bar.dataset.bar);return}
+ const pk=ev.target.closest('[data-pick]');if(pk&&pk.showPicker){try{pk.showPicker()}catch(e){}}
  const del=ev.target.closest('[data-delete]'),edit=ev.target.closest('[data-edit]');
  if(del){if(confirm('Vill du ta bort den här utgiften?')){expenses=expenses.filter(e=>e.id!==del.dataset.delete);save();render();toast('Utgiften har tagits bort')}}
  if(edit){const e=expenses.find(x=>x.id===edit.dataset.edit);if(!e)return;const value=prompt('Ändra summan i kronor:',String(e.amount));if(value===null)return;const n=Number(value.replace(',','.'));if(!Number.isFinite(n)||n<=0){alert('Ange en giltig summa över 0 kr.');return}e.amount=Math.round(n*100)/100;save();render();toast('Utgiften har uppdaterats')}
@@ -96,6 +259,7 @@ $('importBtn').addEventListener('click',()=>$('fileInput').click());
 $('fileInput').addEventListener('change',async ev=>{
  const f=ev.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data||!Array.isArray(data.expenses)||!data.expenses.every(e=>Number(e.amount)>0&&typeof e.date==='string'&&e.createdAt)){throw new Error('invalid')}if(!confirm('Återställa backup? Dina nuvarande utgifter ersätts.'))return;expenses=data.expenses;save();render();toast('Backup återställd')}catch(e){alert('Filen verkar inte vara en giltig DailySpend-backup.')}finally{ev.target.value=''}
 });
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
 </script>
